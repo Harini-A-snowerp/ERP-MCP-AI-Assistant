@@ -1,0 +1,41 @@
+# Oracle ERP MCP Server - Role Based Access Control
+# Maps Azure AD Group Object IDs to allowed tools
+# Replace the group_object_id placeholders with 
+# real Azure AD Group Object IDs from your tenant
+
+roles:
+
+  # Finance team with full approval rights
+  FINANCE_APPROVERS_GROUP_ID:
+    role_name: FinanceApprovers
+    description: Finance team with invoice and PO approval rights
+    allowed_tools:
+      - get_pending_invoices
+      - approve_invoice
+      - get_invoices_by_vendor
+      - get_invoice_aging_report
+      - match_invoice_to_po
+      - get_open_purchase_orders
+      - get_purchase_order_by_number
+      - approve_purchase_order
+      - get_vendor_spend_analysis
+
+  # Inventory team
+  INVENTORY_USERS_GROUP_ID:
+    role_name: InventoryUsers
+    description: Inventory team access
+    allowed_tools:
+      - get_inventory_levels
+      - get_low_stock_items
+      - get_reorder_report
+
+  # Procurement team
+  PROCUREMENT_TEAM_GROUP_ID:
+    role_name: ProcurementTeam
+    description: Procurement team access
+    allowed_tools:
+      - get_open_purchase_orders
+      - get_purchase_order_by_number
+      - approve_purchase_order
+      - get_vendor_spend_analysis
+      - get_pending_invoices

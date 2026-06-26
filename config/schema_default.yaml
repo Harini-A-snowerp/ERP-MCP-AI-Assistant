@@ -1,0 +1,30 @@
+org_id: 101
+
+purchase_orders:
+  header_table: PO_HEADERS_ALL
+  po_number: SEGMENT1
+  status: STATUS
+  amount: TOTAL_AMOUNT
+  vendor_id: VENDOR_ID
+  date: CREATION_DATE
+
+vendors:
+  table: PO_VENDORS
+  id: VENDOR_ID
+  name: VENDOR_NAME
+  status: STATUS
+
+invoices:
+  table: AP_INVOICES_ALL
+  invoice_number: INVOICE_NUM
+  amount: AMOUNT
+  status: STATUS
+  vendor_id: VENDOR_ID
+  date: INVOICE_DATE
+
+inventory:
+  table: MTL_SYSTEM_ITEMS
+  id: ITEM_ID
+  name: ITEM_NAME
+  quantity: QUANTITY
+  reorder: REORDER_POINT

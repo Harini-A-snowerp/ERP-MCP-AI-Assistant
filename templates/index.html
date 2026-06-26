@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ERP AI Assistant</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-brand">
+      <i class="fas fa-database nav-icon"></i>
+      <span class="nav-title">ERP</span>
+      <span class="nav-subtitle">AI Assistant</span>
+      <span class="nav-badge">Enterprise</span>
+    </div>
+    <div class="nav-right">
+      <div id="nav-user-info" class="nav-user hidden">
+        <div class="user-avatar" id="user-avatar">H</div>
+        <div class="user-details">
+          <span class="user-name" id="nav-user-name"></span>
+          <span class="user-role" id="nav-user-role"></span>
+        </div>
+        <div class="token-timer" id="token-timer">
+          <i class="fas fa-clock"></i>
+          <span id="token-countdown"></span>
+        </div>
+        <button class="btn-signout" id="btn-signout">
+          <i class="fas fa-sign-out-alt"></i>
+          Sign Out
+        </button>
+      </div>
+      <div id="nav-signin" class="nav-signin">
+        <div class="auth-status-dot unauthenticated"></div>
+        <span>Not authenticated</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="main-layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-section" id="auth-section">
+        <div class="section-title">
+          <i class="fas fa-shield-alt"></i>
+          Authentication
+        </div>
+        <div id="login-panel" class="login-panel">
+          <div class="login-icon">
+            <i class="fab fa-microsoft"></i>
+          </div>
+          <p class="login-text">
+            Sign in with your Microsoft account to access ERP
+          </p>
+          <button id="btn-login" class="btn-microsoft">
+            <i class="fab fa-microsoft"></i>
+            Sign in with Microsoft
+          </button>
+          <div id="auth-loading" class="auth-loading hidden">
+            <div class="spinner"></div>
+            <span>Opening browser for login...</span>
+          </div>
+        </div>
+        <div id="user-panel" class="user-panel hidden">
+          <div class="auth-success-badge">
+            <i class="fas fa-check-circle"></i>
+            Authenticated
+          </div>
+          <div class="user-info-card">
+            <div class="user-info-row">
+              <i class="fas fa-user"></i>
+              <span id="user-fullname"></span>
+            </div>
+            <div class="user-info-row">
+              <i class="fas fa-envelope"></i>
+              <span id="user-email"></span>
+            </div>
+            <div class="user-info-row">
+              <i class="fas fa-id-badge"></i>
+              <span id="user-roles"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section" id="tools-section">
+        <div class="section-title">
+          <i class="fas fa-tools"></i>
+          Available Tools
+          <span class="tool-count" id="tool-count">0</span>
+        </div>
+        <div id="tools-list" class="tools-list">
+          <p class="tools-empty">Sign in to see your available tools</p>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-title">
+          <i class="fas fa-bolt"></i>
+          Quick Prompts
+        </div>
+        <div class="quick-prompts">
+          <button class="quick-prompt-btn" data-prompt="Show me all pending invoices">
+            <i class="fas fa-file-invoice"></i>
+            Pending Invoices
+          </button>
+          <button class="quick-prompt-btn" data-prompt="Show me all open purchase orders">
+            <i class="fas fa-shopping-cart"></i>
+            Open Purchase Orders
+          </button>
+          <button class="quick-prompt-btn" data-prompt="Generate the invoice aging report">
+            <i class="fas fa-chart-bar"></i>
+            Aging Report
+          </button>
+          <button class="quick-prompt-btn" data-prompt="Which inventory items are low on stock?">
+            <i class="fas fa-boxes"></i>
+            Low Stock Items
+          </button>
+          <button class="quick-prompt-btn" data-prompt="Show me vendor spend analysis">
+            <i class="fas fa-chart-pie"></i>
+            Vendor Spend
+          </button>
+          <button class="quick-prompt-btn" data-prompt="Generate the inventory reorder report">
+            <i class="fas fa-redo"></i>
+            Reorder Report
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div id="welcome-screen" class="welcome-screen">
+        <div class="welcome-content">
+          <div class="welcome-logo">
+            <i class="fas fa-database"></i>
+          </div>
+          <h1 class="welcome-title">ERP AI Assistant</h1>
+          <p class="welcome-subtitle">
+            Enterprise-grade AI automation for ERP
+          </p>
+          <div class="welcome-features">
+            <div class="feature-card">
+              <i class="fas fa-shield-alt"></i>
+              <h3>Azure AD Security</h3>
+              <p>Enterprise authentication with JWT token validation</p>
+            </div>
+            <div class="feature-card">
+              <i class="fas fa-user-lock"></i>
+              <h3>Role-Based Access</h3>
+              <p>Tools filtered by your organizational role</p>
+            </div>
+            <div class="feature-card">
+              <i class="fas fa-clipboard-list"></i>
+              <h3>Audit Logging</h3>
+              <p>Every action tracked for compliance and security</p>
+            </div>
+            <div class="feature-card">
+              <i class="fas fa-robot"></i>
+              <h3>AI Powered</h3>
+              <p>Azure OpenAI GPT-4o for intelligent responses</p>
+            </div>
+          </div>
+          <button id="btn-login-welcome" class="btn-microsoft btn-large">
+            <i class="fab fa-microsoft"></i>
+            Sign in with Microsoft to Get Started
+          </button>
+        </div>
+      </div>
+
+      <div id="chat-interface" class="chat-interface hidden">
+        <div class="chat-header">
+          <div class="chat-header-left">
+            <div class="chat-status-dot"></div>
+            <span>Oracle ERP AI Assistant</span>
+            <span class="chat-model-badge">GPT-4o</span>
+          </div>
+          <div class="chat-header-right">
+            <button class="btn-clear-chat" id="btn-clear-chat">
+              <i class="fas fa-trash"></i>
+              Clear Chat
+            </button>
+          </div>
+        </div>
+        <div id="chat-messages" class="chat-messages"></div>
+        <div class="chat-input-area">
+          <div class="chat-input-container">
+            <textarea id="chat-input" class="chat-input" placeholder="Ask anything about your ERP..." rows="1"></textarea>
+            <button id="btn-send" class="btn-send">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+          <p class="input-hint">Press Enter to send · Shift+Enter for new line</p>
+        </div>
+      </div>
+    </main>
+
+    <aside class="audit-panel">
+      <div class="audit-header">
+        <div class="audit-title">
+          <i class="fas fa-clipboard-list"></i>
+          Live Audit Log
+        </div>
+        <div class="audit-subtitle">Real-time compliance tracking</div>
+        <button class="btn-clear-audit" id="btn-clear-audit">Clear</button>
+      </div>
+      <div id="audit-entries" class="audit-entries">
+        <div class="audit-empty">
+          <i class="fas fa-shield-alt"></i>
+          <p>No activity yet</p>
+          <span>Audit entries will appear here</span>
+        </div>
+      </div>
+      <div class="audit-footer">
+        <i class="fas fa-lock"></i>
+        All activity logged for compliance
+      </div>
+    </aside>
+  </div>
+
+  <footer class="footer">
+    <span>ERP AI Assistant</span>
+    <span class="footer-dot">•</span>
+    <span>Enterprise MCP Platform</span>
+    <span class="footer-dot">•</span>
+    <span>Secured by Azure AD</span>
+    <span class="footer-dot">•</span>
+    <span>Powered by Azure OpenAI</span>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

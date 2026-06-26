@@ -1,0 +1,19 @@
+erp:
+  connector_type: rest
+  auth_type: api_key
+  base_url: http://localhost:8080/mock-erp/api/v1
+  timeout: 30
+  api_version: v1
+  authentication:
+    api_key: ${ERP_API_KEY}
+  soap:
+    wsdl_url: http://localhost:8080/mock-erp/wsdl
+    username: ${ERP_SOAP_USERNAME}
+    password: ${ERP_SOAP_PASSWORD}
+  endpoints:
+    approve_invoice:
+      rest: /invoices/{invoice_id}/approve
+      soap: ApproveInvoice
+    approve_purchase_order:
+      rest: /purchaseOrders/{po_number}/approve
+      soap: ApprovePurchaseOrder
